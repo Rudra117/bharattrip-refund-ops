@@ -304,7 +304,7 @@ def build_pdf(output_path: str):
 
     m_data = [
         ["1. Gap B Creation Rate", "33.0% (30 tickets)", "< 1.0% (< 2 tickets)", "Direct measure of handoff synchronization between Support and Finance."],
-        ["2. Escalation Frequency", "52.8 per 100 (75/142 Jun)", "< 5 per 100 requests", "Proactive deduction breakdowns eliminate repeated status queries."],
+        ["2. Escalation Frequency", "52.8 per 100 requests (75/142)", "< 5 per 100 requests", "Proactive deduction breakdowns eliminate repeated status queries."],
         ["3. Backlog Aging (>14 days)", "69 tickets > 30 days", "0 tickets > 14 days", "Action Queue prioritizes aged high-value items."],
         ["4. Intake Auto-Logging Share", "~0% (all manual)", "> 95% logged", "All off-tracker email/WhatsApp requests logged with RF-NEW-###."],
         ["5. Stalled Approvals (>7 days)", "25 tickets (INR 6.96L)", "0 tickets > 7 days", "Approval alerts prevent month-end large refund bottlenecks."],

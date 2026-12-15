@@ -121,6 +121,15 @@ Joining both trackers on normalized IDs (`clean_id`: `'RF-' + digits`) produces 
 ## 6. Target Metrics (30-Day Plan)
 
 1. **Gap B Creation Rate (% of Support Closed not in Finance):** Baseline: 33.0% in June 2026. Target: **< 2.0%**.
-2. **Escalation Frequency (Escalations per 100 Requests):** Baseline: 52.8 per 100 in June (75 escalations / 142 requests; 21.1 per 100 overall). Target: **< 8 per 100**.
+2. **Escalation Frequency (Escalations per 100 Requests):** Baseline: 52.8 per 100 requests in June (75 escalations / 142 requests; 21.1 per 100 requests overall). Target: **< 8 per 100 requests**.
 3. **Aged Unpaid Backlog (>14 days):** Baseline: 69 tickets > 30 days. Target: **0 tickets > 14 days**.
 4. **Intake Auto-Logging Share:** Baseline: ~0% (manual). Target: **> 90%** of off-tracker messages logged via `RF-NEW-###`.
+
+---
+
+## 7. Corrections Since First Submission
+
+Re-auditing the figures directly against `data/BharatTrip_Refund_Data.xlsx` corrected the following summary numbers in documentation:
+- **Unique Finance Payouts total:** corrected from `INR 10,214,300` to **INR 8,765,600** (sum of `Amount Paid (INR)` across 680 deduplicated Finance records).
+- **Gap Class E total (50 discrepancy cases):** corrected from `INR 1,021,500` to **INR 987,400** (Support `Refund Amount (INR)` sum; Finance `Amount Paid (INR)` sum is **INR 899,200**).
+- **June escalation rate:** corrected from `~35 per 100 refunds` to **52.8 per 100 requests** (75 escalations raised in June / 142 June Support requests).
