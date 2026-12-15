@@ -483,7 +483,7 @@ def draft_reply_with_gemini(facts: dict, parsed_msg: dict, gemini_client=None) -
     key = os.getenv("GEMINI_API_KEY", "").strip()
     model = os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip()
 
-    if not (key or gemini_client):
+    if (not key or key.startswith("AQ.")) and gemini_client is None:
         return template_reply, "template"
 
     try:
@@ -507,9 +507,12 @@ Write a professional response under 70 words:"""
             resp = client.models.generate_content(model=model, contents=prompt)
             return resp.text.strip()
 
-        with ThreadPoolExecutor(max_workers=1) as executor:
-            future = executor.submit(_exec)
+        executor = ThreadPoolExecutor(max_workers=1)
+        future = executor.submit(_exec)
+        try:
             draft = future.result(timeout=6.0)
+        finally:
+            executor.shutdown(wait=False)
 
         # Apply strict facts guardrail
         if _validate_reply_guardrail(draft, facts):

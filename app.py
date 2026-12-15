@@ -113,7 +113,7 @@ with tab1:
     * **Gap Class B (Closed in Support, No Finance Record):** Support tickets marked 'Closed' with no corresponding Finance record increased from **2.1% in March to 18.7% in May and 33.0% in June** (representing **69 closed tickets with no Finance record**, totaling **INR 1,080,700**).
     * **Turnaround on Completed Payouts:** Average turnaround from Finance received date to payout date on completed records increased from **2.67 days in April to 6.52 days in May** *(unpaid refunds are excluded from this calculation)*.
     * **Approver Field Documentation:** Approver recorded on almost no June payouts because refunds above ~INR 20,000 (the inferred approval tier) were mostly still pending; cause not visible in the data.
-    * **Amount Differences:** Differences between Support requested amounts and Finance paid amounts matched the recorded Deduction in **47 out of 47** discrepancy cases.
+    * **Amount Differences:** Differences between Support requested amounts and Finance paid amounts matched the recorded Deduction in **50 out of 50** discrepancy cases.
     """)
 
     # Monthly Metrics Table & Charts
@@ -204,10 +204,10 @@ with tab2:
     with st.expander("View Flagged Duplicate & Conflicting Records (Audit Trail)"):
         c1, c2 = st.columns(2)
         with c1:
-            st.markdown("**Support Duplicate Conflicts (10 tickets with conflicting amount/status):**")
+            st.markdown(f"**Support Duplicate Conflicts ({data['support_conflicts']['clean_id'].nunique()} tickets / {len(data['support_conflicts'])} rows):**")
             st.dataframe(data["support_conflicts"], use_container_width=True)
         with c2:
-            st.markdown("**Finance Re-entries / Duplicates Dropped (9 entries):**")
+            st.markdown(f"**Finance Re-entries / Duplicates Dropped ({len(data['finance_duplicates'])} entries):**")
             st.dataframe(data["finance_duplicates"][["clean_id", "Amount Paid (INR)", "Processed On", "Remarks"]], use_container_width=True)
 
 

@@ -34,7 +34,7 @@ Our empirical audit confirms three distinct root drivers:
    - In May, average processing times on completed payouts increased to **6.52 days** *(unpaid refunds are excluded from turnaround calculations)*.
    - In June, an approver was recorded on almost no payouts (**1.7%**; a single recorded approver all month) because refunds above ~INR 20,000 (the inferred approval tier) were mostly still pending; cause not visible in the data.
 3. **Recorded Deductions on Disbursements (Gap Class E):**
-   - When payouts occurred, Finance recorded Deductions (averaging INR 1,500–2,600). Support records do not document these deductions, leading travel agents to escalate regarding differences between requested and credited amounts.
+   - When payouts occurred, Finance recorded Deductions (ranging INR 1,500–3,000, mean INR 1,764 across the 50 discrepancy cases). Support records do not document these deductions, leading travel agents to escalate regarding differences between requested and credited amounts.
    - Our analysis shows that deductions explain **all 50 amount differences** between the trackers for paid tickets in Support.
 
 ---
@@ -159,7 +159,7 @@ We built and verified a functional production prototype combining deterministic 
 | Metric to Watch | June Baseline | 30-Day Target | Operational Significance |
 | :--- | :---: | :---: | :--- |
 | **1. Gap B Creation Rate** | **33.0%** (30 tickets) | **< 1.0%** (< 2 tickets) | Direct measure of handoff synchronization between Support and Finance. |
-| **2. Escalation Frequency** | **35 per 100 refunds** | **< 5 per 100 refunds** | Proactive UTR and deduction notifications eliminate repeated status chases. |
+| **2. Escalation Frequency** | **52.8 per 100 requests** (75 / 142 in June) | **< 5 per 100 requests** | Proactive UTR and deduction notifications eliminate repeated status chases. |
 | **3. Backlog Aging (>14 days)** | **69 tickets > 30 days** | **0 tickets > 14 days** | Prioritized Action Queue forces daily clearing of aged high-value items. |
 | **4. Intake Auto-Logging Share** | **~0%** (manual logging) | **> 95% logged** | Guarantees all informal email/WhatsApp requests receive `RF-NEW-###` immediately. |
 | **5. Stalled Approvals (>7 days)** | **25 tickets (INR 6.96L)** | **0 tickets > 7 days** | Approval alerts prevent month-end large refund bottlenecks. |
@@ -167,4 +167,4 @@ We built and verified a functional production prototype combining deterministic 
 ### What a Good Result Looks Like After 1 Month
 1. **Discrepancy Elimination:** Gap B creation drops to zero because the system state machine prevents manual premature closures.
 2. **Backlog Clearance:** The existing 69 Gap Class B refunds (INR 1,080,700) and 25 stalled approvals (INR 696,600) are audited, approved, and disbursed.
-3. **Escalation Reduction:** Total escalations drop from ~35 per 100 refunds to under 5 per 100 refunds as partner agencies receive real-time UTR and fee breakdown alerts upon disbursement.
+3. **Escalation Reduction:** Total escalations drop from 52.8 per 100 requests in June (75 / 142) to under 5 per 100 requests as partner agencies receive real-time UTR and fee breakdown alerts upon disbursement.

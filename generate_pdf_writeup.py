@@ -83,7 +83,7 @@ def build_pdf(output_path: str):
         "2. Finance Processing Turnaround & Approval Bottleneck: Turnaround on completed payouts increased from 2.67 days in April to 6.52 days in May "
         "(unpaid refunds are excluded from turnaround calculations). In June, an approver was recorded on almost no payouts (1.7%; 1 payout) "
         "because refunds above ~INR 20,000 (the inferred approval tier) were mostly still pending; cause not visible in the data.\n"
-        "3. Recorded Deductions on Disbursements: Finance recorded Deductions (averaging INR 1,500-2,600). Support records do not document these deductions, "
+        "3. Recorded Deductions on Disbursements: Finance recorded Deductions (ranging INR 1,500-3,000, mean INR 1,764 across the 50 cases). Support records do not document these deductions, "
         "leading travel agents to escalate regarding differences between requested and credited amounts."
     ))
     pdf.ln(1.5)
@@ -304,7 +304,7 @@ def build_pdf(output_path: str):
 
     m_data = [
         ["1. Gap B Creation Rate", "33.0% (30 tickets)", "< 1.0% (< 2 tickets)", "Direct measure of handoff synchronization between Support and Finance."],
-        ["2. Escalation Frequency", "35 per 100 refunds", "< 5 per 100 refunds", "Proactive deduction breakdowns eliminate repeated status queries."],
+        ["2. Escalation Frequency", "52.8 per 100 (75/142 Jun)", "< 5 per 100 requests", "Proactive deduction breakdowns eliminate repeated status queries."],
         ["3. Backlog Aging (>14 days)", "69 tickets > 30 days", "0 tickets > 14 days", "Action Queue prioritizes aged high-value items."],
         ["4. Intake Auto-Logging Share", "~0% (all manual)", "> 95% logged", "All off-tracker email/WhatsApp requests logged with RF-NEW-###."],
         ["5. Stalled Approvals (>7 days)", "25 tickets (INR 6.96L)", "0 tickets > 7 days", "Approval alerts prevent month-end large refund bottlenecks."],
@@ -324,7 +324,7 @@ def build_pdf(output_path: str):
     pdf.multi_cell(0, 3.4, (
         "- Discrepancy Elimination: Gap B creation drops to zero via system-enforced state machine (Support cannot close without Finance UTR).\n"
         "- Backlog Liquidation: The 69 Gap Class B refunds (INR 1,080,700) and 25 stalled approvals (INR 696,600) audited and disbursed.\n"
-        "- Escalation Reduction: Escalations drop from ~35 per 100 refunds to under 5 per 100 refunds as agents receive real-time UTR and fee breakdowns."
+        "- Escalation Reduction: Escalations drop from 52.8 per 100 requests in June (75 / 142) to under 5 per 100 requests as agents receive real-time UTR and fee breakdowns."
     ))
 
     # Save to disk
