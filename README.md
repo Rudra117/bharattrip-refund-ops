@@ -1,6 +1,7 @@
 # BharatTrip | Refund Operations Reconciliation & AI Platform
 
 > **AI Operations Associate -- Take-Home Screening Stage**  
+> **Live Demo:** https://bharattrip-refund-ops.vercel.app *(hosted on Vercel; runs in rules-fallback mode without an API key)*  
 > **One-Command Run:** `pip install -r requirements.txt && python -m uvicorn api:app --port 8000` (or `streamlit run app.py` for Streamlit fallback)
 
 ---
