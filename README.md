@@ -8,13 +8,16 @@
 ## 1. Quickstart
 
 ```bash
-# 1. One-command run: install dependencies and launch unified platform (serves API and built frontend)
+# 1. One-command run: install API dependencies and launch unified platform (serves API and built frontend)
 pip install -r requirements.txt && python -m uvicorn api:app --port 8000
 
-# 2. Run complete automated test suite (39 tests: 38 passed, 1 skipped without live key)
+# 2. Optional dev/Streamlit dependencies (required for pytest and Streamlit fallback)
+pip install -r requirements-dev.txt
+
+# 3. Run complete automated test suite (39 tests: 38 passed, 1 skipped without live key)
 python -m pytest tests/ -v
 
-# Alternative: Run Streamlit dashboard fallback. Only use this if python -m uvicorn api:app --port 8000 doesnt works
+# Alternative: Run Streamlit dashboard fallback (requires requirements-dev.txt). Only use this if python -m uvicorn api:app --port 8000 doesnt works
 streamlit run app.py
 ```
 

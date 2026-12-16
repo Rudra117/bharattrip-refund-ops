@@ -1,0 +1,15 @@
+.env
+.git
+.pytest_cache
+__pycache__
+*.pyc
+.chrome_tmp_profile
+tests
+frontend
+node_modules
+*.pdf
+app.py
+generate_pdf_writeup.py
+BharatTrip_AI_Operations_Writeup.md
+PROMPT_HISTORY.md
+requirements-dev.txt
